@@ -1,0 +1,11 @@
+.branding {
+  display: flex;
+  align-items: center;
+}
+.branding__logo-link {
+  max-width: 5rem;
+  display: block;
+}
+.branding__logo {
+  width: 5rem;
+}

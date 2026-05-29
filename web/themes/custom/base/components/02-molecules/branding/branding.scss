@@ -1,0 +1,17 @@
+//
+// Branding component.
+//
+
+.branding {
+  display: flex;
+  align-items: center;
+
+  &__logo-link {
+    max-width: 5rem;
+    display: block;
+  }
+
+  &__logo {
+    width: 5rem
+  }
+}

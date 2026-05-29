@@ -1,0 +1,54 @@
+{#
+/**
+ * @file
+ * Base theme page template.
+ */
+#}
+{{ page_top }}
+
+<div class="layout-container">
+
+  {# Header #}
+  {% embed 'base:header' with {
+    is_sticky: false,
+  } %}
+    {% block branding %}
+      {{ page.header }}
+    {% endblock %}
+
+    {% block navigation %}
+      {{ page.primary_menu }}
+    {% endblock %}
+  {% endembed %}
+
+  {# {{ page.breadcrumb }} #}
+
+  <main id="main-content" tabindex="-1">
+    <div class="page-wrapper">
+      <div class="layout-content">
+        {{ page.content }}
+      </div>{# /.layout-content #}
+
+      {% if page.sidebar_first %}
+        <aside class="layout-sidebar-first" role="complementary">
+          {{ page.sidebar_first }}
+        </aside>
+      {% endif %}
+
+      {% if page.sidebar_second %}
+        <aside class="layout-sidebar-second" role="complementary">
+          {{ page.sidebar_second }}
+        </aside>
+      {% endif %}
+    </div>
+  </main>
+
+  {% if page.footer %}
+    <footer>
+      <div class="page-wrapper">
+        {{ page.footer }}
+      </div>
+    </footer>
+  {% endif %}
+</div>
+

@@ -11,3 +11,13 @@
 function base_page_attachments(array &$attachments): void {
   $attachments['#attached']['library'][] = 'base/print';
 }
+
+/**
+ * Implements hook_theme_suggestions_page_alter().
+ */
+function base_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+    if ($node = \Drupal::routeMatch()->getParameter('node')) {
+        // Add content type suggestions.
+        $suggestions[] = 'page__node__' . $node->bundle();
+    }
+}
