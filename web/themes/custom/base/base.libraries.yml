@@ -1,0 +1,13 @@
+global:
+  css:
+    theme:
+      dist/style.css: {}
+      assets/fonts/fonts.css: { weight: -20 }
+  js:
+    js/color-scheme.js: { minified: false }
+
+print:
+  css:
+    theme:
+      dist/print.css: { media: print }
+

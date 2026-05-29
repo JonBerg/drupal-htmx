@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --base-bg: #ffffff;
+  --base-fg: #111111;
+  --base-muted: #666666;
+  --base-border: #e5e7eb;
+  --base-link: #0f62fe;
+  --base-radius: 0.75rem;
+  --base-space: 1rem;
+  --base-max-width: 72rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--base-bg);
+  color: var(--base-fg);
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--base-link);
+}
+
+.page {
+  width: min(100%, var(--base-max-width));
+  margin-inline: auto;
+  padding: calc(var(--base-space) * 1.5);
+}
+
+.page__header,
+.page__featured,
+.page__breadcrumb,
+.page__content,
+.page__footer,
+.page__header-top {
+  margin-block-end: var(--base-space);
+}
+
+.page__header,
+.page__featured,
+.page__breadcrumb,
+.page__content,
+.page__footer,
+.page__header-top,
+.page__sidebar {
+  border: 1px solid var(--base-border);
+  border-radius: var(--base-radius);
+  padding: var(--base-space);
+}
+
+.page__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.page__sidebars {
+  display: grid;
+  gap: var(--base-space);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-block: var(--base-space);
+}

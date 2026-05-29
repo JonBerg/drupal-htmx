@@ -43,6 +43,8 @@ module:
   views: 10
   standard: 1000
 theme:
+  gin: 0
+  base: 0
   olivero: 0
   claro: 0
 profile: standard

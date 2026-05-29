@@ -5,13 +5,13 @@ dependencies:
   module:
     - system
   theme:
-    - olivero
+    - base
 _core:
   default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
 id: olivero_content
-theme: olivero
+theme: base
 region: content
-weight: 0
+weight: -1
 provider: null
 plugin: system_main_block
 settings:
