@@ -71,3 +71,39 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   margin-block: var(--base-space);
 }
+
+// ─── HTMX page transition ────────────────────────────────────────────────────
+
+#main-content {
+  transition: opacity 0.15s ease;
+}
+
+body.htmx-request #main-content {
+  opacity: 0.6;
+}
+
+.page-loading {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  block-size: 3px;
+  background: var(--base-link);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.page-loading.htmx-request {
+  opacity: 1;
+  animation: page-loading-bar 1.5s ease infinite;
+}
+
+@keyframes page-loading-bar {
+  0%   { transform: scaleX(0); }
+  50%  { transform: scaleX(0.7); }
+  100% { transform: scaleX(1); opacity: 0; }
+}

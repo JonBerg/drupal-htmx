@@ -5,7 +5,14 @@ global:
       assets/fonts/fonts.css: { weight: -20 }
   js:
     js/color-scheme.js: { minified: false }
+  dependencies:
+    - core/drupal.htmx
 
+htmx-init:
+  js:
+    js/htmx-drupal.js: { minified: false }
+  dependencies:
+    - base/global
 print:
   css:
     theme:

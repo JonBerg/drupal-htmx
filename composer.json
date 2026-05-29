@@ -21,6 +21,7 @@
         "drupal/core-recipe-unpack": "^11.3",
         "drupal/core-recommended": "^11.3",
         "drupal/gin": "^5.0",
+        "drupal/htmx": "^2.0@rc",
         "drush/drush": "^13.7"
     },
     "conflict": {

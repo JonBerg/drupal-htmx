@@ -21,6 +21,7 @@ module:
   filter: 0
   help: 0
   history: 0
+  htmx: 0
   image: 0
   link: 0
   menu_link_content: 0
