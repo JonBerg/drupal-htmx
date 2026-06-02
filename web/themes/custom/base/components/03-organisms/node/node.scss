@@ -1,0 +1,15 @@
+
+.node {
+  padding: var(--space-2xl) 0;
+
+  & > .heading {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .field--name-body {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-2xl);
+  }
+  
+}

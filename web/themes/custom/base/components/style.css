@@ -155,3 +155,15 @@ h3 {
   margin: 0 auto;
   padding: 0 var(--page-indention);
 }
+
+.node {
+  padding: var(--space-2xl) 0;
+}
+.node > .heading {
+  margin-bottom: var(--space-2xl);
+}
+.node .field--name-body {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+}

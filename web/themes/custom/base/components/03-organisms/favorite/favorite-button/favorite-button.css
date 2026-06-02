@@ -1,0 +1,13 @@
+base-favorite-button {
+  --base-fav-btn-bg: var(--color-neutral-10);
+  --base-fav-btn-color: #f43f5e;
+  --base-fav-btn-active-bg: #f43f5e;
+  --base-fav-btn-active-color: var(--color-neutral-10);
+}
+base-favorite-button button {
+  background-color: var(--base-fav-btn-bg);
+}
+base-favorite-button[active] button {
+  background-color: var(--base-fav-btn-active-bg);
+  color: var(--base-fav-btn-active-color);
+}

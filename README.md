@@ -1,6 +1,6 @@
 # Drupal 11 + HTMX Theme
 
-A clean, Drupal 11 theme with HTMX-powered page transitions, delivering fast, app-like navigation through a clean, component-driven architecture inspired by the Wudo theme.
+A clean, Drupal 11 theme with HTMX-powered page transitions, delivering fast, app-like navigation through a clean, component-driven architecture inspired by the base  theme.
 
 ## Project Overview
 
@@ -123,12 +123,12 @@ drupal-htmx/
 
 ### Theming Approach
 
-The **base** theme is component-driven and inspired by the [Wudo theme](https://github.com/wunderio/wudo). The Wudo repository contains the full conventions and component patterns used here — refer to it for detailed component anatomy and SCSS structure.
+The **base** theme is component-driven and inspired by the [base  theme](https://github.com/wunderio/base ). The base  repository contains the full conventions and component patterns used here — refer to it for detailed component anatomy and SCSS structure.
 
 Key points:
 - Components live under `components/` and compile per-component CSS (SDC).
 - Global styles and JS are built with Vite.
-- Use the provided SDC structure as an example; see Wudo for full patterns.
+- Use the provided SDC structure as an example; see base  for full patterns.
 
 
 ---
@@ -284,7 +284,7 @@ npm run build       # Vite build (minified dist/)
 
 ## Inspiration & Reference
 
-This project adapts patterns from [Wunderio/Wudo](https://github.com/wunderio/wudo):
+This project adapts patterns from [Wunderio/base ](https://github.com/wunderio/base ):
 - Atomic design component structure
 - Sass utilities & mixins
 - SDC component .yml metadata
@@ -321,11 +321,11 @@ This project adapts patterns from [Wunderio/Wudo](https://github.com/wunderio/wu
 - [Drupal 11 Docs](https://www.drupal.org/docs/drupal-apis/drupal-11)
 - [Drupal HTMX Module](https://www.drupal.org/project/htmx)
 - [HTMX Docs](https://htmx.org/)
-- [Wudo Theme](https://github.com/wunderio/wudo) — Reference implementation
+- [base  Theme](https://github.com/wunderio/base ) — Reference implementation
 - [DDEV Documentation](https://ddev.readthedocs.io/)
 
 ---
 
 ## License
 
-This project structure is inspired by Wunderio's Wudo theme and uses Drupal (GPL-2.0+).
+This project structure is inspired by Wunderio's base  theme and uses Drupal (GPL-2.0+).

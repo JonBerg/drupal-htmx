@@ -1,0 +1,9 @@
+base-filter-trigger {
+  padding: 1rem 0;
+}
+base-filter-trigger .badge {
+  display: none;
+}
+base-filter-trigger .badge.has-filters {
+  display: inline-flex;
+}
