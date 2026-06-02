@@ -1,6 +1,6 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement } from 'https://unpkg.com/lit@3/index.js?module';
 
-class base FavoriteButton extends LitElement {
+class FavoriteButton extends LitElement {
   static properties = {
     contentId: { type: String, attribute: 'content-id' },
     drawerId: { type: String, attribute: 'drawer-id' },
@@ -49,7 +49,7 @@ class base FavoriteButton extends LitElement {
   }
 
   get storageKey() {
-    return `base _favs_${this.drawerId || 'favorite-drawer'}`;
+    return `base_favs_${this.drawerId || 'favorite-drawer'}`;
   }
 
   _checkStatus() {
@@ -108,5 +108,5 @@ class base FavoriteButton extends LitElement {
 }
 
 if (!customElements.get('base-favorite-button')) {
-  customElements.define('base-favorite-button', base FavoriteButton);
+  customElements.define('base-favorite-button', FavoriteButton);
 }

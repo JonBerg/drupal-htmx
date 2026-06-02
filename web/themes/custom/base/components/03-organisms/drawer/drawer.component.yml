@@ -46,4 +46,4 @@ slots:
 
 libraryOverrides:
   dependencies:
-    - base /focus-trap
+    - base/focus-trap

@@ -1,6 +1,6 @@
-import { LitElement } from 'lit';
+import { LitElement } from 'https://unpkg.com/lit@3/index.js?module';
 
-class base FavoriteCounterTrigger extends LitElement {
+class FavoriteCounterTrigger extends LitElement {
   static properties = {
     drawerId: { type: String, attribute: 'drawer-id' },
     count: { type: Number, state: true }
@@ -39,7 +39,7 @@ class base FavoriteCounterTrigger extends LitElement {
   }
 
   _updateCount() {
-    const storageKey = `base _favs_${this.drawerId || 'favorite-drawer'}`;
+    const storageKey = `base_favs_${this.drawerId || 'favorite-drawer'}`;
     const favs = JSON.parse(localStorage.getItem(storageKey) || '[]');
     const newCount = favs.length;
 
@@ -59,5 +59,5 @@ class base FavoriteCounterTrigger extends LitElement {
 }
 
 if (!customElements.get('base-favorite-counter-trigger')) {
-  customElements.define('base-favorite-counter-trigger', base FavoriteCounterTrigger);
+  customElements.define('base-favorite-counter-trigger', FavoriteCounterTrigger);
 }

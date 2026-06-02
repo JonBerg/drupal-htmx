@@ -1,0 +1,665 @@
+<style>
+  .components-demo {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .components-demo__group {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .components-demo__item {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e6e6e6;
+  }
+
+  .components-demo__item h3 {
+    margin: 0;
+  }
+
+  .components-demo__inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .components-demo__icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 1rem;
+  }
+
+  .components-demo__icon-grid-item {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    padding: 0.75rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .components-demo__card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .components-demo .u-mobile-only {
+    display: inline-flex !important;
+  }
+
+  .grid.components-demo__grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+</style>
+
+{% set demo_image = {
+  src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+  alt: 'Mountain landscape',
+} %}
+
+{% set demo_menu_items = [
+  { title: 'Home', url: '/' },
+  {
+    title: 'Structure',
+    url: '/admin/structure',
+    is_expanded: true,
+    in_active_trail: true,
+    below: [
+      { title: 'Block layout', url: '/admin/structure/block' },
+      { title: 'Content types', url: '/admin/structure/types' },
+      { title: 'Menus', url: '/admin/structure/menu' },
+    ],
+  },
+  { title: 'Configuration', url: '/admin/config' },
+] %}
+
+{% set theme_logo_url = '/themes/custom/base/logo.svg' %}
+
+{% set icon_symbols = [
+  'download',
+  'left-arrow',
+  'right-arrow',
+  'upper-right-arrow',
+  'chevron-down',
+  'close',
+  'menu',
+  'moon',
+  'sun',
+  'magic',
+  'heart',
+  'bookmark',
+  'globe',
+  'filter',
+] %}
+
+{% set tabs_markup %}
+  {{ include('base:tab-item', {
+    title: 'Overview',
+    content: 'This is overview tab content.',
+  }, with_context = false) }}
+  {{ include('base:tab-item', {
+    title: 'Details',
+    content: 'This is details tab content.',
+  }, with_context = false) }}
+{% endset %}
+
+{% set carousel_items %}
+  <div class="card">
+    <img src="https://picsum.photos/seed/slide-1/500/300" alt="Slide 1">
+    <h4>Slide one</h4>
+  </div>
+  <div class="card">
+    <img src="https://picsum.photos/seed/slide-2/500/300" alt="Slide 2">
+    <h4>Slide two</h4>
+  </div>
+  <div class="card">
+    <img src="https://picsum.photos/seed/slide-3/500/300" alt="Slide 3">
+    <h4>Slide three</h4>
+  </div>
+  <div class="card">
+    <img src="https://picsum.photos/seed/slide-4/500/300" alt="Slide 4">
+    <h4>Slide four</h4>
+  </div>
+{% endset %}
+
+{% set grid_items_markup %}
+  <div class="card">
+    <img src="https://picsum.photos/seed/grid-1/380/220" alt="Grid card 1">
+    <p>Grid item 1</p>
+  </div>
+  <div class="card">
+    <img src="https://picsum.photos/seed/grid-2/380/220" alt="Grid card 2">
+    <p>Grid item 2</p>
+  </div>
+  <div class="card">
+    <img src="https://picsum.photos/seed/grid-3/380/220" alt="Grid card 3">
+    <p>Grid item 3</p>
+  </div>
+{% endset %}
+
+{% set sticky_content %}
+  <div style="padding:12px;background:#f5f5f5;">Sticky header content area</div>
+{% endset %}
+
+{% set container_content %}
+  <h4>Container content</h4>
+  <p>Example text in container component.</p>
+{% endset %}
+
+{% set drawer_content %}
+  <p>This is drawer body content.</p>
+{% endset %}
+
+{% set drawer_footer %}
+  <button class="button button--primary">Action</button>
+{% endset %}
+
+{% set filter_form_content %}
+  <form>
+    <label>
+      Search
+      <input type="text" placeholder="Type keyword">
+    </label>
+  </form>
+{% endset %}
+
+{% set filter_manager_markup %}
+  {{ include('base:filter-manager', {
+    id: 'filter-control-center-manager',
+    content: filter_form_content,
+  }, with_context = false) }}
+{% endset %}
+
+<div class="components-demo">
+  <header>
+    <h1>Theme Components Demo</h1>
+    <p>Showcase with one working example for each component.</p>
+  </header>
+
+  <section class="components-demo__group">
+    <h2>Base Primitive</h2>
+    <div class="components-demo__item">
+      <h3>Sticky Header</h3>
+      {{ include('base:sticky-header', {
+        threshold: 120,
+        content: sticky_content,
+      }, with_context = false) }}
+    </div>
+  </section>
+
+  <section class="components-demo__group">
+    <h2>Atoms</h2>
+
+    <div class="components-demo__item">
+      <h3>Back to Top</h3>
+      {{ include('base:back-to-top', {
+        threshold: 250,
+        show_progress: true,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Badge</h3>
+      {{ include('base:badge', {
+        content: 'New',
+        type: 'text',
+        position: 'inline',
+        style: 'green',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Button (Variants)</h3>
+      <div class="components-demo__inline">
+        {{ include('base:button', {
+          text: 'Primary button',
+          type: 'primary',
+          size: 'large',
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'Secondary with icon',
+          type: 'secondary',
+          size: 'regular',
+          icon: 'right-arrow',
+          icon_placement: 'after',
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'Open docs',
+          type: 'primary',
+          url: 'https://www.drupal.org',
+          is_new_window: true,
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'Small',
+          type: 'secondary',
+          size: 'small',
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'Icon before',
+          type: 'primary',
+          icon: 'left-arrow',
+          icon_placement: 'before',
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'With badge',
+          type: 'secondary',
+          badge_content: '7',
+          badge_style: 'blue',
+        }, with_context = false) }}
+        {{ include('base:button', {
+          text: 'Disabled',
+          type: 'secondary',
+          is_disabled: true,
+        }, with_context = false) }}
+      </div>
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Quantity Input</h3>
+      {{ include('base:quantity-input', {
+        name: 'quantity',
+        value: 2,
+        min: 1,
+        max: 10,
+        step: 1,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Heading</h3>
+      {{ include('base:heading', {
+        content: 'Example heading component',
+        level: 3,
+        font: 'heading',
+        align: 'left',
+        margin: 'small',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Icon</h3>
+      <div class="components-demo__icon-grid">
+        {% for symbol in icon_symbols %}
+          <div class="components-demo__icon-grid-item">
+            {{ include('base:icon', {
+              symbol: symbol,
+              size: 'large',
+              alt: symbol,
+            }, with_context = false) }}
+            <span>{{ symbol }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Image</h3>
+      {{ include('base:image', {
+        image: demo_image,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Link</h3>
+      {{ include('base:link', {
+        text: 'Read more',
+        url: 'https://example.com',
+        variant: 'cta',
+        icon: 'upper-right-arrow',
+        is_external: true,
+        is_new_window: true,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Paragraph</h3>
+      {{ include('base:paragraph', {
+        content: 'This is an example paragraph component with regular size.',
+        size: 'regular',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Tag</h3>
+      <div class="components-demo__inline">
+        {{ include('base:tag', {
+          text: 'Default',
+          type: 'default',
+        }, with_context = false) }}
+        {{ include('base:tag', {
+          text: 'Warning',
+          type: 'warning',
+        }, with_context = false) }}
+        {{ include('base:tag', {
+          text: 'Important',
+          type: 'important',
+        }, with_context = false) }}
+        {{ include('base:tag', {
+          text: 'Error',
+          type: 'error',
+        }, with_context = false) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="components-demo__group">
+    <h2>Molecules</h2>
+
+    <div class="components-demo__item">
+      <h3>Accordion</h3>
+      {{ include('base:accordion', {
+        title: 'Accordion item 1 (open by default)',
+        content: 'This item is open by default.',
+        expanded: true,
+        name: 'demo-accordion-group',
+      }, with_context = false) }}
+      {{ include('base:accordion', {
+        title: 'Accordion item 2 (closed by default)',
+        content: 'This item starts closed.',
+        expanded: false,
+        name: 'demo-accordion-group',
+      }, with_context = false) }}
+      {{ include('base:accordion', {
+        title: 'Accordion item 3 (closed by default)',
+        content: 'Another closed example item.',
+        expanded: false,
+        name: 'demo-accordion-group',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Article Card</h3>
+      <div class="components-demo__card-grid">
+        {{ include('base:article-card', {
+          image: demo_image,
+          title: 'Sample article title',
+          title_url: '/node/1',
+          summary: 'Short article summary for card component.',
+          title_level: 3,
+        }, with_context = false) }}
+        {{ include('base:article-card', {
+          image: {
+            src: 'https://picsum.photos/seed/article-2/800/500',
+            alt: 'Article card 2',
+          },
+          title: 'Second card variation',
+          title_url: '/node/2',
+          summary: 'Second article card with a different image and summary.',
+          title_level: 3,
+        }, with_context = false) }}
+        {{ include('base:article-card', {
+          with_image: false,
+          title: 'Text only card',
+          title_url: '/node/3',
+          summary: 'Example of an article card without image.',
+          title_level: 3,
+        }, with_context = false) }}
+      </div>
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Attribute List</h3>
+      {{ include('base:attribute-list', {
+        title: 'Product Specs',
+        title_tag: 'h4',
+        display_mode: 'table',
+        items: [
+          { label: 'Weight', value: '32kg' },
+          { label: 'Material', value: 'Aluminum' },
+          { label: 'Warranty', value: '2 years', highlight: true },
+        ],
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Branding</h3>
+      {{ include('base:branding', {
+        logo_url: theme_logo_url,
+        site_name: 'Base Theme',
+        site_slogan: 'Component-driven Drupal theme',
+        home_url: '/',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Countdown</h3>
+      {{ include('base:countdown', {
+        title: 'Launch Countdown',
+        subtitle: 'New release is coming in',
+        end_date: '2026-12-31 23:59:59',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Figure</h3>
+      {{ include('base:figure', {
+        image: demo_image,
+        caption: 'Placeholder stock image with caption.',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Breadcrumbs</h3>
+      {{ include('base:breadcrumbs', {
+        items: [
+          { text: 'Home', url: '/' },
+          { text: 'Demo', url: '/demo' },
+          { text: 'Components' },
+        ],
+        separator: '/',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Menu Toggle</h3>
+      {{ include('base:menu-toggle', {
+        label: 'Open navigation',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Menu</h3>
+      {{ include('base:menu', {
+        items: demo_menu_items,
+        theme_class: '',
+        theme: 'light',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Pagination</h3>
+      {{ include('base:pagination', {
+        heading_id: 'pagination-demo',
+        current: 2,
+        total_pages: 4,
+        ellipses: {
+          previous: false,
+          next: false,
+        },
+        items: {
+          first: { text: 'First', href: '?page=0' },
+          previous: { text: 'Prev', href: '?page=1' },
+          pages: {
+            1: { href: '?page=1' },
+            2: { href: '?page=2' },
+            3: { href: '?page=3' },
+            4: { href: '?page=4' },
+          },
+          next: { text: 'Next', href: '?page=3' },
+          last: { text: 'Last', href: '?page=4' },
+        },
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Tabs</h3>
+      {{ include('base:tabs', {
+        tab_content: tabs_markup,
+      }, with_context = false) }}
+    </div>
+  </section>
+
+  <section class="components-demo__group">
+    <h2>Organisms</h2>
+
+    <div class="components-demo__item">
+      <h3>Carousel</h3>
+      {{ include('base:carousel', {
+        items_per_view: 3,
+        loop: true,
+        items: carousel_items,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Drawer</h3>
+      {{ include('base:button', {
+        text: 'Open Drawer',
+        type: 'primary',
+        attributes: create_attribute({
+          onclick: "document.dispatchEvent(new CustomEvent('drawer:open', { detail: { id: 'demo-drawer', trigger: this } }))",
+        }),
+      }, with_context = false) }}
+      {{ include('base:drawer', {
+        id: 'demo-drawer',
+        title: 'Demo Drawer',
+        position: 'right',
+        size: '420px',
+        content: drawer_content,
+        footer: drawer_footer,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Favorite Button</h3>
+      <div class="components-demo__inline">
+        {{ include('base:favorite-button', {
+          content_id: 'node-1',
+          label: 'Demo article 1',
+          drawer_id: 'favorite-drawer',
+          icon_type: 'heart',
+        }, with_context = false) }}
+        {{ include('base:favorite-button', {
+          content_id: 'node-2',
+          label: 'Demo article 2',
+          drawer_id: 'favorite-drawer',
+          icon_type: 'bookmark',
+        }, with_context = false) }}
+        {{ include('base:favorite-button', {
+          content_id: 'node-3',
+          label: 'Demo article 3',
+          drawer_id: 'favorite-drawer',
+          icon_type: 'heart',
+        }, with_context = false) }}
+      </div>
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Favorite Counter</h3>
+      {{ include('base:favorite-counter', {
+        drawer_id: 'favorite-drawer',
+        badge_style: 'red',
+        icon_size: 'large',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Favorite Drawer</h3>
+      {{ include('base:favorite-drawer', {
+        drawer_id: 'favorite-drawer',
+        api_url: '',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Filter Manager</h3>
+      {{ include('base:drawer', {
+        id: 'filter-control-center',
+        title: 'Filters',
+        position: 'right',
+        size: '460px',
+        content: filter_manager_markup,
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Filter Toggler</h3>
+      {{ include('base:filter-toggler', {
+        drawer_id: 'filter-control-center',
+        button_label: 'Filters',
+        icon_type: 'filter',
+        badge_style: 'blue',
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Header</h3>
+      {% embed 'base:header' with {
+        is_sticky: false,
+        demo_menu_items: demo_menu_items,
+      } only %}
+        {% block utilities %}
+          {{ include('base:link', {
+            text: 'Help',
+            url: '/help',
+          }, with_context = false) }}
+        {% endblock %}
+
+        {% block branding %}
+          {{ include('base:branding', {
+            logo_url: theme_logo_url,
+            site_name: 'Base Theme',
+            site_slogan: 'Demo Header',
+            home_url: '/',
+          }, with_context = false) }}
+        {% endblock %}
+
+        {% block navigation %}
+          {{ include('base:menu', {
+            items: demo_menu_items,
+            theme_class: '',
+            theme: 'light',
+          }, with_context = false) }}
+        {% endblock %}
+      {% endembed %}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Container</h3>
+      {{ include('base:container', {
+        design: 'light',
+        design_slot: 'shadow',
+        spacing: 'large',
+        constrain: true,
+        side_padding: true,
+        content: container_content,
+        image: {
+          src: 'https://picsum.photos/seed/container/640/420',
+          alt: 'Container image',
+        },
+      }, with_context = false) }}
+    </div>
+
+    <div class="components-demo__item">
+      <h3>Grid</h3>
+      {{ include('base:grid', {
+        gap: 'medium',
+        vertical: 'top',
+        horizontal: 'left',
+        direction: 'across',
+        auto_fit: true,
+        wrap: 'wrap',
+        modifier_class: 'components-demo__grid-three',
+        content: grid_items_markup,
+      }, with_context = false) }}
+    </div>
+  </section>
+</div>

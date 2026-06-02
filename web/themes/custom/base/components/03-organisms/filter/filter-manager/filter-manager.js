@@ -1,6 +1,6 @@
-import { LitElement } from 'lit';
+import { LitElement } from 'https://unpkg.com/lit@3/index.js?module';
 
-class base FilterManager extends LitElement {
+class FilterManager extends LitElement {
   static properties = {
     activeCount: { type: Number, state: true }
   };
@@ -60,5 +60,5 @@ class base FilterManager extends LitElement {
 }
 
 if (!customElements.get('base-filter-manager')) {
-  customElements.define('base-filter-manager', base FilterManager);
+  customElements.define('base-filter-manager', FilterManager);
 }

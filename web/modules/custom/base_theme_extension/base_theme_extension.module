@@ -1,0 +1,162 @@
+<?php
+
+/**
+ * @file
+ * Hooks and helpers for the module.
+ */
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_theme().
+ */
+function base_theme_extension_theme($existing, $type, $theme, $path) {
+  return [
+    'components_demo' => [
+      'variables' => [],
+      'template' => 'demo/components-demo',
+    ],
+    'base_footer_logo' => [
+      'variables' => [
+        'copyright' => NULL,
+      ],
+      'template' => 'base-footer-logo',
+    ],
+  ];
+}
+
+/**
+ * Returns the mapping of social domains to icon names.
+ *
+ * @return array
+ *   Associative array: domain => icon_name.
+ */
+function base_theme_extension_social_domains(): array {
+  return [
+    'facebook.com' => 'facebook',
+    'fb.com' => 'facebook',
+    'instagram.com' => 'instagram',
+    'twitter.com' => 'twitter',
+    'x.com' => 'x',
+    'linkedin.com' => 'linkedin',
+    'youtube.com' => 'youtube',
+    'youtu.be' => 'youtube',
+    'pinterest.com' => 'pinterest',
+    'telegram.me' => 'telegram',
+    'wa.me' => 'whatsapp',
+    'whatsapp.com' => 'whatsapp',
+    'line.me' => 'line',
+    'lin.ee' => 'line',
+    'viber.com' => 'viber',
+    'messenger.com' => 'messenger',
+    'tiktok.com' => 'tiktok',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function base_theme_extension_preprocess_menu(array &$vars) {
+  $menu_name = $vars['menu_name'] ?? '';
+  if (!isset($vars['items']) || !is_array($vars['items'])) {
+    return;
+  }
+  $items =& $vars['items'];
+
+  if (base_theme_extension_is_header_menu($menu_name)) {
+    base_theme_extension_preprocess_header_menu($items);
+    return;
+  }
+
+  if (base_theme_extension_is_social_menu($menu_name)) {
+    base_theme_extension_preprocess_social_menu($items);
+  }
+}
+
+/**
+ * Determines whether menu should be processed as header navigation.
+ */
+function base_theme_extension_is_header_menu(string $menu_name): bool {
+  return str_starts_with($menu_name, 'header-base-');
+}
+
+/**
+ * Determines whether menu should be processed as social navigation.
+ */
+function base_theme_extension_is_social_menu(string $menu_name): bool {
+  return str_starts_with($menu_name, 'social-networks-base-');
+}
+
+/**
+ * Adds social icon information to menu items based on their URL.
+ *
+ * This function inspects each menu item's URL, determines if it matches
+ * a known social domain, and if so, sets the 'icon_name' and adds a
+ * corresponding CSS class to the item's attributes.
+ *
+ * @param array $items
+ *   An array of menu items. Each item should have a 'url' key containing
+ *   a \Drupal\Core\Url object or string, and optionally 'attributes'.
+ *
+ * @return void
+ *   The function modifies the $items array by reference.
+ */
+function base_theme_extension_preprocess_social_menu(array &$items) {
+  $domains = base_theme_extension_social_domains();
+
+  foreach ($items as &$item) {
+
+    $host = base_theme_extension_normalize_host($item['url']);
+
+    foreach ($domains as $domain => $name) {
+      if (str_contains($host, $domain)) {
+        $item['icon_name'] = $name;
+        $item['attributes']['class'][] = 'icon-' . $name;
+        break;
+      }
+    }
+  }
+}
+
+/**
+ * Adds metadata to header menu items.
+ *
+ * This function marks the first menu item and detects external links.
+ * It sets 'is_first' to TRUE for the first item in the array and
+ * 'is_external' to TRUE for items whose URL points to an external site.
+ *
+ * @param array $items
+ *   An array of menu items. Each item should have a 'url' key containing
+ *   a \Drupal\Core\Url object or string.
+ *
+ * @return void
+ *   The function modifies the $items array by reference.
+ */
+function base_theme_extension_preprocess_header_menu(array &$items) {
+  $counter = 0;
+  foreach ($items as &$item) {
+    $item['is_external'] = $item['url']?->isExternal() ?? FALSE;
+    $item['is_first'] = ($counter++ === 0);
+  }
+}
+
+/**
+ * Normalize host from a URL.
+ *
+ * @param mixed $url
+ *   Url object (\Drupal\Core\Url), string, or null.
+ *
+ * @return string
+ *   Lowercase host without leading www. Returns empty string if invalid.
+ */
+function base_theme_extension_normalize_host(mixed $url): string {
+  if ($url instanceof Url) {
+    $uri = $url->getUri();
+  }
+  else {
+    $uri = (string) $url;
+  }
+
+  $host = parse_url($uri, PHP_URL_HOST);
+  return $host ? strtolower(preg_replace('/^www\./', '', $host)) : '';
+}

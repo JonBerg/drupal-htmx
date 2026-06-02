@@ -6,7 +6,7 @@
  * @version 1.0.0
  */
 
-class base Countdown extends HTMLElement {
+class Countdown extends HTMLElement {
   connectedCallback() {
     this.endDate = new Date(this.dataset.end).getTime();
     this.expiredText = this.dataset.expired || "Time is up!";
@@ -53,5 +53,5 @@ class base Countdown extends HTMLElement {
 }
 
 if (!customElements.get('base-countdown')) {
-  customElements.define('base-countdown', base Countdown);
+  customElements.define('base-countdown', Countdown);
 }

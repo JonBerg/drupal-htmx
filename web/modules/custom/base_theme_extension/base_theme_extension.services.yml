@@ -1,0 +1,5 @@
+services:
+  base_theme_extension.twig.icon_extension:
+    class: Drupal\base_theme_extension\Twig\IconExtension
+    tags:
+      - { name: twig.extension }

@@ -1,7 +1,7 @@
-import { LitElement, html, css } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { LitElement, html } from 'https://unpkg.com/lit@3/index.js?module';
+import { unsafeHTML } from 'https://unpkg.com/lit@3/directives/unsafe-html.js?module';
 
-class base FavoriteDrawer extends LitElement {
+class FavoriteDrawer extends LitElement {
   static properties = {
     items: { type: Array },
     fetchedData: { type: Array },
@@ -19,7 +19,7 @@ class base FavoriteDrawer extends LitElement {
   }
 
   get storageKey() {
-    return `base _favs_${this.id || 'favorite-drawer'}`;
+    return `base_favs_${this.id || 'favorite-drawer'}`;
   }
 
   constructor() {
@@ -139,6 +139,14 @@ class base FavoriteDrawer extends LitElement {
       return;
     }
 
+    if (!this.apiUrl) {
+      this.fetchedData = this.items.map((item) => ({
+        id: item.id,
+        html: `<article><h4>${item.label || item.id}</h4><p>Saved favorite item.</p></article>`,
+      }));
+      return;
+    }
+
     this.isLoading = true;
     const ids = this.items.map(item => item.id).join(',');
 
@@ -147,8 +155,18 @@ class base FavoriteDrawer extends LitElement {
       if (response.ok) {
         this.fetchedData = await response.json();
       }
+      else {
+        this.fetchedData = this.items.map((item) => ({
+          id: item.id,
+          html: `<article><h4>${item.label || item.id}</h4><p>Saved favorite item.</p></article>`,
+        }));
+      }
     } catch (error) {
-      console.error("API Fetch Error:", error);
+      console.error('API Fetch Error:', error);
+      this.fetchedData = this.items.map((item) => ({
+        id: item.id,
+        html: `<article><h4>${item.label || item.id}</h4><p>Saved favorite item.</p></article>`,
+      }));
     } finally {
       this.isLoading = false;
     }
@@ -232,5 +250,5 @@ class base FavoriteDrawer extends LitElement {
 }
 
 if (!customElements.get('base-favorite-drawer')) {
-  customElements.define('base-favorite-drawer', base FavoriteDrawer);
+  customElements.define('base-favorite-drawer', FavoriteDrawer);
 }

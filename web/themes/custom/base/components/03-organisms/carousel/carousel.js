@@ -4,7 +4,7 @@
  * @version 1.0.0
  */
 
-class base Carousel extends HTMLElement {
+class Carousel extends HTMLElement {
   constructor() {
     super();
     this.currentIndex = 0;
@@ -145,5 +145,5 @@ class base Carousel extends HTMLElement {
 
 // Register the custom element if not already defined
 if (!customElements.get('base-carousel')) {
-  customElements.define('base-carousel', base Carousel);
+  customElements.define('base-carousel', Carousel);
 }

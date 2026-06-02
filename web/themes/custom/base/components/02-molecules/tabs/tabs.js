@@ -1,7 +1,7 @@
 (function (Drupal, once) {
   'use strict';
 
-  Drupal.behaviors.base Tabs = {
+  Drupal.behaviors.baseTabs = {
     attach: (context) => {
       const containers = once('base-tabs', '[data-tabs-container]', context);
 

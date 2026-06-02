@@ -4,7 +4,7 @@
  * @version 1.2.0
  */
 
-class base Drawer extends HTMLElement {
+class Drawer extends HTMLElement {
   constructor() {
     super();
     this._triggerElement = null;
@@ -30,7 +30,7 @@ class base Drawer extends HTMLElement {
   }
 
   connectedCallback() {
-    base Drawer.cleanupInert();
+    Drawer.cleanupInert();
     this._stopResizeObserver();
 
     /** @listens drawer:open */
@@ -95,7 +95,7 @@ class base Drawer extends HTMLElement {
         bubbles: true
       }));
     } else if (!source || !slot) {
-      console.warn(`[base Drawer] Teleport failed for ${this.id}: Source or Slot not found.`);
+      console.warn(`[Drawer] Teleport failed for ${this.id}: Source or Slot not found.`);
     }
   }
 
@@ -176,16 +176,16 @@ class base Drawer extends HTMLElement {
       });
       document.body.style.overflow = 'hidden';
     } else {
-      base Drawer.cleanupInert();
+      Drawer.cleanupInert();
     }
   }
 
   disconnectedCallback() {
     this._stopResizeObserver();
-    base Drawer.cleanupInert();
+    Drawer.cleanupInert();
   }
 }
 
 if (!customElements.get('base-drawer')) {
-  customElements.define('base-drawer', base Drawer);
+  customElements.define('base-drawer', Drawer);
 }

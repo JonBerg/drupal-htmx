@@ -1,6 +1,6 @@
-import { LitElement } from 'lit';
+import { LitElement } from 'https://unpkg.com/lit@3/index.js?module';
 
-class base FilterTrigger extends LitElement {
+class FilterTrigger extends LitElement {
   static properties = {
     drawerId: { type: String, attribute: 'drawer-id' },
     count: { type: Number, state: true }
@@ -51,5 +51,5 @@ class base FilterTrigger extends LitElement {
 }
 
 if (!customElements.get('base-filter-trigger')) {
-  customElements.define('base-filter-trigger', base FilterTrigger);
+  customElements.define('base-filter-trigger', FilterTrigger);
 }

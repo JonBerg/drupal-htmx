@@ -37,6 +37,6 @@ props:
 
 libraryOverrides:
   dependencies:
-    - base /import-map
+    - base/import-map
   js:
     favorite-counter.js: { attributes: { type: module } }

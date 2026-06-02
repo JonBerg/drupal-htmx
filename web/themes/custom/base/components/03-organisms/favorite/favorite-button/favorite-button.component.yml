@@ -30,6 +30,6 @@ props:
 
 libraryOverrides:
   dependencies:
-    - base /import-map
+    - base/import-map
   js:
     favorite-button.js: { attributes: { type: module } }

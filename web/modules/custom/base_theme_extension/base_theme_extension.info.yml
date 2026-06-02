@@ -1,0 +1,6 @@
+name: 'base Theme Extension'
+type: module
+description: 'Provides a Twig icon() function and page theme suggestions.'
+core_version_requirement: '^10 || ^11'
+package: Custom
+version: 1.0.0

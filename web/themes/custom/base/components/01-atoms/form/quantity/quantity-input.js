@@ -1,4 +1,4 @@
-class base Quantity extends HTMLElement {
+class Quantity extends HTMLElement {
   connectedCallback() {
     this.input = this.querySelector('input');
     this.btnMinus = this.querySelector('[data-action="minus"]');
@@ -56,5 +56,5 @@ class base Quantity extends HTMLElement {
 }
 
 if (!customElements.get('base-quantity')) {
-  customElements.define('base-quantity', base Quantity);
+  customElements.define('base-quantity', Quantity);
 }
