@@ -10,7 +10,7 @@ logo:
 preset_accent_color: green
 preset_focus_color: gin
 enable_darkmode: '0'
-classic_toolbar: horizontal
+classic_toolbar: classic
 secondary_toolbar_frontend: true
 high_contrast_mode: false
 accent_color: ''
